@@ -1,0 +1,49 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-cream: var(--cream);
+  --color-sage: var(--sage);
+  --color-beige: var(--beige);
+  --color-tape: var(--tape);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --font-display: "Cormorant Garamond", serif;
+  --font-script: "Allura", cursive;
+  --font-body: "Jost", sans-serif;
+}
+
+:root {
+  --background: oklch(0.978 0.008 85);          /* #fcfbf8 cream */
+  --foreground: oklch(0.20 0.01 60);             /* near-black warm ink */
+  --cream: oklch(0.978 0.008 85);
+  --beige: oklch(0.94 0.018 80);                 /* soft sand */
+  --sage: oklch(0.82 0.015 130);                 /* muted sage-gray */
+  --tape: oklch(0.90 0.03 85);                   /* washi tape */
+  --ink: oklch(0.20 0.01 60);
+  --muted: oklch(0.94 0.018 80);
+  --muted-foreground: oklch(0.45 0.02 60);
+  --border: oklch(0.20 0.01 60 / 0.15);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body {
+    background-color: var(--color-cream);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    font-weight: 300;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.02em; }
+}
+
+@utility font-script { font-family: var(--font-script); }
+@utility font-display { font-family: var(--font-display); }
+@utility tracking-widest-2 { letter-spacing: 0.28em; }
